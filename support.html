@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · Hey Simmer</title>
+  <meta name="description" content="Answers to common questions about Hey Simmer, and how to reach us.">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="img/app-icon.png" alt="">Hey Simmer</a>
+      <nav aria-label="Main">
+        <a href="support" aria-current="page">Support</a>
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <h1>Support</h1>
+    <div class="simmer-says">
+      <img src="img/simmer-thinking.svg" alt="">
+      <p>Stuck on something? Most answers are below. If not, write to us: a real person reads every message.</p>
+    </div>
+
+    <h2>Common questions</h2>
+    <details>
+      <summary>How do I share my table with my family?</summary>
+      <p>In the app, open Table → People and tap Invite. Each person installs Hey Simmer, signs in with Apple or Google, and joins with your code. Children and anyone without a phone can be added by name with "Add someone".</p>
+    </details>
+    <details>
+      <summary>Does everyone at the table need to pay for Plus?</summary>
+      <p>No. One payment unlocks Plus for everyone at the table, whatever Apple ID they use. Each plan starts with a 14-day free trial.</p>
+    </details>
+    <details>
+      <summary>How do I cancel Plus?</summary>
+      <p>On your iPhone, open Settings → your name → Subscriptions → Hey Simmer Plus, or in the app Table → Settings → Hey Simmer Plus → Manage subscription. Plus stays on until the end of the period you paid for.</p>
+    </details>
+    <details>
+      <summary>I have a code. Where do I enter it?</summary>
+      <p>Tap "Have a code?" on the Plus screen, or Table → Settings → Hey Simmer Plus → Redeem a code. Apple's own sheet opens; type the code there.</p>
+    </details>
+    <details>
+      <summary>I got a new phone. How do I get my table back?</summary>
+      <p>Install Hey Simmer and sign in with the same Apple ID or Google account you used before. Your table comes back. If you never signed in, the table lived only on the old phone.</p>
+    </details>
+    <details>
+      <summary>Are the prices real?</summary>
+      <p>They are estimates of typical prices where you live, not quotes from a store. Once you scan your receipts, the app uses the prices you actually paid.</p>
+    </details>
+    <details>
+      <summary>Can I rely on the allergy filter?</summary>
+      <p>It hides dishes with the allergens you entered, using our own ingredient data. Real products differ, so always read the labels, and never rely on the app alone for a severe allergy. If you see a mistake, tap "Report a mistake" on the dish page.</p>
+    </details>
+    <details>
+      <summary>How do I delete my account and my data?</summary>
+      <p>Table → Settings → Your account → Delete my account. It deletes your account, your seat and what only you added; the whole table too if nobody else there has an account. Read more in our <a href="privacy">privacy policy</a>.</p>
+    </details>
+
+    <h2>Write to us</h2>
+    <p>Email <a href="mailto:support@heysimmer.app">support@heysimmer.app</a>, use "Contact us" in the app (Table → Settings → Help), or send a message here.</p>
+
+    <form id="contact" novalidate>
+      <label for="message">Your message</label>
+      <textarea id="message" name="message" maxlength="4000" required placeholder="What would you like to tell us?"></textarea>
+
+      <label for="reply_to">Email to reply to <span class="optional">(optional, if you'd like an answer)</span></label>
+      <input id="reply_to" name="reply_to" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
+
+      <div class="hp" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="button" type="submit" id="send">Send</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="small">We keep your message and the address you give, only to answer you. See our <a href="privacy">privacy policy</a>.</p>
+    </form>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© 2026 Hey Simmer</span>
+      <span class="spacer"></span>
+      <a href="support">Support</a>
+      <a href="privacy">Privacy policy</a>
+      <a href="terms">Terms of use</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("contact");
+      var send = document.getElementById("send");
+      var status = document.getElementById("status");
+      var config = window.HEYSIMMER_CONTACT || {};
+
+      function say(text, kind) {
+        status.textContent = text;
+        status.className = "status" + (kind ? " " + kind : "");
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var message = form.message.value.trim();
+        var replyTo = form.reply_to.value.trim();
+        if (!message) { say("Please write a message first.", "error"); form.message.focus(); return; }
+        if (replyTo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo)) { say("That doesn't look like an email address.", "error"); form.reply_to.focus(); return; }
+        if (!config.url) { say("The form isn't connected yet. Please email support@heysimmer.app.", "error"); return; }
+
+        send.disabled = true;
+        say("Sending…");
+        var headers = { "Content-Type": "application/json" };
+        if (config.anonKey) { headers.apikey = config.anonKey; headers.Authorization = "Bearer " + config.anonKey; }
+        fetch(config.url, {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify({ message: message, reply_to: replyTo, website: form.website.value })
+        }).then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (body) { return { ok: response.ok, status: response.status, body: body }; });
+        }).then(function (result) {
+          if (result.ok) {
+            form.reset();
+            say("Thank you! Your message is on its way" + (replyTo ? ", and we'll answer at " + replyTo + "." : "."), "ok");
+          } else if (result.status === 429) {
+            say("That's a lot of messages. Please try again in an hour, or email us.", "error");
+          } else if (result.body && result.body.error === "bad_email") {
+            say("That doesn't look like an email address.", "error");
+          } else {
+            say("Something went wrong. Please try again, or email support@heysimmer.app.", "error");
+          }
+        }).catch(function () {
+          say("Couldn't reach us. Check your connection, or email support@heysimmer.app.", "error");
+        }).then(function () { send.disabled = false; });
+      });
+    })();
+  </script>
+</body>
+</html>
