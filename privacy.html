@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy · Hey Simmer</title>
-  <meta name="description" content="What Hey Simmer keeps, why, who can see it, and how to delete it.">
+  <meta name="description" content="What Hey Simmer keeps, why, who can see it, what AI help sends, and how to delete it.">
   <link rel="icon" href="img/favicon.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -22,7 +22,7 @@
 
   <main class="wrap page">
     <h1>Privacy policy</h1>
-    <p class="updated">Last updated: December 3, 2026</p>
+    <p class="updated">Last updated: December 4, 2026</p>
     <p class="lede">Hey Simmer is an iPhone app that helps a person or a household decide what to eat. This page says what the app keeps, why, who can see it, and how to delete it.</p>
 
     <div class="simmer-says">
@@ -36,6 +36,8 @@
       <li>There are no ads in Hey Simmer. We don't track you across apps or websites, and we don't use any outside analytics or advertising company.</li>
       <li>We never sell or share your personal information.</li>
       <li>Usage numbers and crash reports carry no names and nothing you typed.</li>
+      <li>AI help (reading a fridge or receipt photo, a recipe, meal ideas) sends only what it needs to Anthropic's Claude, only after you allow it, and we don't keep it.</li>
+      <li>Recipes you share in Public, and your reviews, are public: anyone using the app can see them with your first name, avatar and city.</li>
       <li>You can delete your account and your data in the app at any time.</li>
     </ul>
 
@@ -54,7 +56,19 @@
       </tr>
       <tr>
         <th>Grocery trips</th>
-        <td>When you scan a receipt: the store name, the date, the total and the items with their prices. The photo is read on your phone and is not kept or sent. <em>Why:</em> to show your spending and to use the prices you paid instead of estimates.</td>
+        <td>When you scan a receipt: the store name, the date, the total and the items with their prices. We don't keep the photo (see "AI help" below for how it is read). <em>Why:</em> to show your spending and to use the prices you paid instead of estimates.</td>
+      </tr>
+      <tr>
+        <th>Public recipes</th>
+        <td>If you share a recipe in Public or write a review: your public profile (first name, avatar and city), the recipe with its photo, your reviews with their stars and photos, your likes, your reports, the cooks you hide, and the news the app shows you about your recipes. <em>Why:</em> so other people can see and cook your recipes. See "Public recipes" below.</td>
+      </tr>
+      <tr>
+        <th>AI help</th>
+        <td>One row each time AI help is used: which kind (fridge photo, receipt photo, recipe, ideas), when, and for which account and table. Not the photo, not the text, not the answer. <em>Why:</em> to count the limits of free and Plus uses.</td>
+      </tr>
+      <tr>
+        <th>Notifications</th>
+        <td>If you allow notifications and use Public: your phone's notification token, so we can tell you about big moments for your recipes (a first like, a first review, a recipe hidden or removed). Reminders to cook or to plan are set on your phone and don't use our servers. <em>Why:</em> to send those notifications.</td>
       </tr>
       <tr>
         <th>Hey Simmer Plus</th>
@@ -74,21 +88,47 @@
       </tr>
     </table>
 
-    <h3>What stays on your phone</h3>
-    <p>Photos you choose for a person's avatar or for your own dish stay on the phone that added them; they are not uploaded. Receipt photos are read on the phone and thrown away. Some settings (like which cards you folded) are kept only on the phone.</p>
+    <h3>Photos</h3>
+    <ul>
+      <li><strong>Photos for an avatar or your own dish</strong> stay on the phone that added them. They are not uploaded.</li>
+      <li><strong>Photos you share in Public</strong> (a recipe's photo, or a photo in your review) are uploaded to our servers and anyone using the app can see them. Before they go live, the photo is sent to Anthropic's Claude to check that it shows food and is fine to show.</li>
+      <li><strong>Fridge and receipt photos</strong> are sent to Anthropic's Claude to be read, if you have allowed AI help. We don't keep them, and they are not used to train AI. Without AI help, or without a connection, a receipt is read on your phone and the photo is thrown away.</li>
+    </ul>
+    <p>Some settings (like which cards you folded, or whether you allowed AI help) are kept only on the phone.</p>
+
+    <h2>AI help</h2>
+    <p>Some parts of Hey Simmer use AI: reading a photo of your fridge or cupboard, reading a receipt, turning a recipe you paste or a photo of one into a recipe in the app, and ideas for a meal from what you have at home. This AI is Claude, made by <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>.</p>
+    <ul>
+      <li><strong>Only after you allow it.</strong> The first time you use AI help, the app asks you. You can switch it off at any time in Table → Settings. Without it, the rest of the app works as before.</li>
+      <li><strong>What is sent:</strong> the photo or the text you chose. For meal ideas, also the meal, what is at home, and your table's diets, allergies and foods to avoid, so the ideas fit. No names, no email and no account details are sent.</li>
+      <li><strong>Who reads it:</strong> Anthropic, as our service provider. Anthropic reads it only to give the answer back to us. It may not use it for anything else, does not use it to train its AI, and deletes it after a short time (at most 30 days, kept only to check for abuse).</li>
+      <li><strong>What we keep:</strong> nothing but a count of uses (see the table above). The photo, the text and the answer are not stored on our servers. What you then save in the app (things at home, a trip, a recipe) is kept like the rest of your table.</li>
+      <li><strong>Check the answer.</strong> AI can be wrong. The app checks every idea against your table's diets and allergies, but always read labels yourself.</li>
+    </ul>
+
+    <h2>Public recipes</h2>
+    <p>Public is the part of the Menu where people share their own recipes. It is free, and sharing is up to you: nothing goes into Public unless you share it.</p>
+    <ul>
+      <li><strong>What is public:</strong> your first name, avatar and city (you choose them on "How others see you"), the recipes you share with their photos, your reviews with their stars and photos, and how many likes your recipes have. Never your surname, your email, a photo of you or anything else from your table.</li>
+      <li><strong>Who can share:</strong> only adults who signed in with Apple or Google and said they are 18 or older.</li>
+      <li><strong>Checks:</strong> every shared recipe and review is checked automatically (by the app, and by Anthropic's Claude for the photo and the words) before it goes live. We look at it ourselves if something seems wrong.</li>
+      <li><strong>Reports and hiding:</strong> anyone can report a recipe or a review, and hide everything from a cook. Reports go to us; we look at them within 24 hours and may hide or remove the content and block the account. A cook you hide is not told.</li>
+      <li><strong>Taking it back:</strong> you can make a shared recipe private again or delete it at any time. Deleting your account deletes your public profile, recipes, reviews and their photos.</li>
+    </ul>
 
     <h2>Who can see it</h2>
     <ul>
       <li><strong>The people at your table.</strong> Everyone at a shared table sees the table: the names, diets and allergies of the people at it, the menu, the plan, the lists and the trips. Don't add anything you don't want them to see.</li>
+      <li><strong>Everyone, for what you share in Public.</strong> Recipes and reviews you share, with their photos, your first name, avatar and city, can be seen by anyone using the app.</li>
       <li><strong>Us.</strong> We look at usage numbers, crash reports and the messages you send us. We look at a table's data only when you ask us to help with it, or when the law requires it. We do count totals across all tables (for example, how many tables have a vegetarian or love Thai food) to improve the app and to describe our audience to partners. A total never names or points to a person or a table, and we leave out any group of fewer than 10 tables.</li>
-      <li><strong>Companies that run parts of the service for us.</strong> Our database and servers are run by <a href="https://supabase.com/privacy">Supabase</a>, which stores the data for us and may not use it for anything else. Apple handles Sign in with Apple, App Store payments and crash reports from MetricKit. Google handles Continue with Google if you use it.</li>
+      <li><strong>Companies that run parts of the service for us.</strong> Our database and servers are run by <a href="https://supabase.com/privacy">Supabase</a>, which stores the data for us and may not use it for anything else. AI help and the checks of shared recipes are done by <a href="https://www.anthropic.com/legal/privacy">Anthropic</a> (Claude), which reads what we send only to answer it, doesn't use it to train AI, and deletes it after a short time (it may keep it for up to 30 days to check for abuse). Apple handles Sign in with Apple, App Store payments and crash reports from MetricKit. Google handles Continue with Google if you use it.</li>
       <li><strong>Nobody else.</strong> We don't sell personal information, we don't share it for advertising, and we don't give it to data brokers.</li>
     </ul>
     <p>The app can open other apps and websites, such as Uber Eats, DoorDash or Apple Maps, when you tap "Order". What you do there is covered by their own privacy policies.</p>
 
     <h2>How long we keep it, and how to delete it</h2>
     <ul>
-      <li><strong>Delete my account</strong> (Table → Settings → Your account) deletes your account, your seat at the table and everything only you added (your favourites, cravings, yeses and noes, meals you logged, votes). If nobody else at your table has an account, the whole table is deleted too. If you signed in with Apple, we also ask Apple to cancel the app's sign-in for your Apple ID.</li>
+      <li><strong>Delete my account</strong> (Table → Settings → Your account) deletes your account, your seat at the table and everything only you added (your favourites, cravings, yeses and noes, meals you logged, votes), and everything you shared in Public (your profile, recipes, reviews, likes and their photos). If nobody else at your table has an account, the whole table is deleted too. If you signed in with Apple, we also ask Apple to cancel the app's sign-in for your Apple ID.</li>
       <li><strong>Leave the table</strong> or <strong>Erase everything</strong> (at the bottom of Table → Settings) removes you from the table and clears this phone. To be sure nothing of yours stays on our servers, use Delete my account, or write to us.</li>
       <li>Deleting your account doesn't cancel a Plus subscription. Apple manages it: Settings → your name → Subscriptions.</li>
       <li>Usage numbers and crash reports don't name you. After your account is deleted they are no longer linked to it. We keep them only while they help us improve the app.</li>
