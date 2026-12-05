@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["UWNHM56D99.app.heysimmer.ios"],
+        "components": [
+          { "/": "/join/*", "comment": "A table's invite: the app opens on the join page with the code." }
+        ]
+      }
+    ]
+  }
+}

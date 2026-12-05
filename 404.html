@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hey Simmer</title>
+  <meta name="apple-itunes-app" content="app-id=6840493212">
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/app-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <!--
+    GitHub Pages has no rewrites, so every address it doesn't know lands here, including the app's invite links,
+    https://heysimmer.app/join/KDMRWTPA. With Hey Simmer installed the iPhone opens the app instead (a universal
+    link, .well-known/apple-app-site-association); without it, this page shows the code and the App Store button.
+  -->
+  <style>
+    .join { text-align: center; padding-top: 48px; }
+    .join .mascot { width: 120px; height: 120px; background: var(--disc); border-radius: 50%; padding: 14px; }
+    .join h1 { margin-top: 18px; }
+    .join .lede { color: var(--ink2); font-size: 19px; margin: 12px auto 0; max-width: 520px; }
+    .code {
+      display: inline-flex; gap: 6px; margin-top: 26px; font: 650 34px/1 "Bricolage Grotesque", sans-serif; color: var(--ink);
+    }
+    .code span { display: inline-grid; place-items: center; width: 44px; height: 58px; background: var(--rice); border-radius: 12px; }
+    .code i { width: 14px; }
+    .steps { display: inline-block; text-align: left; margin-top: 26px; padding: 16px 22px; }
+    .steps ol { margin: 0; padding-left: 22px; color: var(--ink2); }
+    .steps b { color: var(--ink); }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+    .button.quiet { background: var(--rice); color: var(--ink); }
+    @media (max-width: 420px) { .code { font-size: 26px; gap: 4px; } .code span { width: 34px; height: 48px; } .code i { width: 8px; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/app-icon.png" alt="">Hey Simmer</a>
+      <nav aria-label="Main">
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="join" id="invite" hidden>
+      <img class="mascot" src="/img/simmer-hello.svg" alt="Simmer, a smiling orange pot, waving hello">
+      <h1>You're invited to a table</h1>
+      <p class="lede">Someone wants to decide what to eat with you in Hey Simmer. This is their table's code:</p>
+      <div class="code" id="code" aria-label=""></div>
+      <div>
+        <div class="card steps">
+          <ol>
+            <li>Get Hey Simmer from the App Store.</li>
+            <li>Open it and tap <b>I have an invite code</b>. Already using it? <b>Table → Have an invite code?</b></li>
+            <li>Type the eight letters, or paste the message you were sent.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="buttons">
+        <a class="button" href="https://apps.apple.com/app/id6840493212">Download on the App Store</a>
+        <a class="button quiet" id="open" href="heysimmer://join/">Open in Hey Simmer</a>
+      </div>
+    </section>
+
+    <section class="join" id="missing">
+      <img class="mascot" src="/img/simmer-thinking.svg" alt="Simmer, a smiling orange pot, thinking">
+      <h1>Nothing cooking here</h1>
+      <p class="lede">This page doesn't exist. Try the <a href="/">home page</a> or <a href="/support">support</a>.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© 2026 Hey Simmer</span>
+      <span class="spacer"></span>
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/terms">Terms of use</a>
+    </div>
+  </footer>
+
+  <script>
+    // /join/KDMRWTPA: eight characters from the code alphabet (no 0, O, 1, I or L).
+    const found = location.pathname.match(/^\/join\/([A-HJKMNP-Z2-9]{8})\/?$/i);
+    if (found) {
+      const code = found[1].toUpperCase();
+      document.title = "Join my table · Hey Simmer";
+      document.getElementById("missing").hidden = true;
+      document.getElementById("invite").hidden = false;
+      const box = document.getElementById("code");
+      box.setAttribute("aria-label", "Code " + code.split("").join(" "));
+      [...code].forEach((letter, i) => {
+        if (i === 4) box.appendChild(document.createElement("i"));
+        const span = document.createElement("span");
+        span.textContent = letter;
+        span.setAttribute("aria-hidden", "true");
+        box.appendChild(span);
+      });
+      document.getElementById("open").href = "heysimmer://join/" + code;
+    }
+  </script>
+</body>
+</html>

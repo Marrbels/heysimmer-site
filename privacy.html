@@ -35,8 +35,8 @@
       <li>We keep your table (people, diets, allergies, menu, plans, lists) so it works on every phone at your table and comes back on a new phone.</li>
       <li>There are no ads in Hey Simmer. We don't track you across apps or websites, and we don't use any outside analytics or advertising company.</li>
       <li>We never sell or share your personal information.</li>
-      <li>Usage numbers and crash reports carry no names and nothing you typed.</li>
-      <li>AI help (reading a fridge or receipt photo, a recipe, meal ideas) sends only what it needs to Anthropic's Claude, only after you allow it, and we don't keep it.</li>
+      <li>Usage numbers and crash reports carry no names and nothing you typed, except the name of a food the app didn't recognise, which is counted with no link to you or your table.</li>
+      <li>AI help (reading a fridge or receipt photo, a recipe, meal ideas, explaining an ingredient the app doesn't know) sends only what it needs to Anthropic's Claude, only after you allow it, and we don't keep it.</li>
       <li>Recipes you share in Public, and your reviews, are public: anyone using the app can see them with your first name, avatar and city.</li>
       <li>You can delete your account and your data in the app at any time.</li>
     </ul>
@@ -56,7 +56,7 @@
       </tr>
       <tr>
         <th>Grocery trips</th>
-        <td>When you scan a receipt: the store name, the date, the total and the items with their prices. We don't keep the photo (see "AI help" below for how it is read). <em>Why:</em> to show your spending and to use the prices you paid instead of estimates.</td>
+        <td>When you scan a receipt: the store name, the date, the total and the items with their prices. We don't keep the photo (see "AI help" below for how it is read). <em>Why:</em> to show your spending and to use the prices you paid instead of estimates. Prices from receipts are also pooled across all tables, with no names and no table or account attached, to improve price estimates: a pooled price is shown only where three or more tables bought the same thing at the same chain in the same city in the last 90 days, and never says which tables.</td>
       </tr>
       <tr>
         <th>Public recipes</th>
@@ -64,7 +64,7 @@
       </tr>
       <tr>
         <th>AI help</th>
-        <td>One row each time AI help is used: which kind (fridge photo, receipt photo, recipe, ideas), when, and for which account and table. Not the photo, not the text, not the answer. <em>Why:</em> to count the limits of free and Plus uses.</td>
+        <td>One row each time AI help is used: which kind (fridge photo, receipt photo, recipe, ideas, ingredient), when, and for which account and table. Not the photo, not the text, not the answer. <em>Why:</em> to count the limits of free and Plus uses.</td>
       </tr>
       <tr>
         <th>Notifications</th>
@@ -76,7 +76,7 @@
       </tr>
       <tr>
         <th>Usage numbers</th>
-        <td>A random id for this install of the app and short events such as "the app was opened", "a meal was decided" or "the paywall was shown", with a few counts, and the language and region set on your phone. Never a name, a dish you wrote, a note or anything else you typed, and no advertising id. <em>Why:</em> to understand which parts of the app help and which don't.</td>
+        <td>A random id for this install of the app and short events such as "the app was opened", "a meal was decided" or "the paywall was shown", with a few counts, and the language and region set on your phone. Never a name, a dish you wrote, a note or anything else you typed, and no advertising id. One exception: names the app didn't recognise (an ingredient typed in a recipe, a line on a receipt with the store's chain, a dish in a meal photo, a search that found nothing) are counted with no link to a person or a table, so we know what to add next. <em>Why:</em> to understand which parts of the app help and which don't.</td>
       </tr>
       <tr>
         <th>Crash reports</th>
@@ -97,12 +97,12 @@
     <p>Some settings (like which cards you folded, or whether you allowed AI help) are kept only on the phone.</p>
 
     <h2>AI help</h2>
-    <p>Some parts of Hey Simmer use AI: reading a photo of your fridge or cupboard, reading a receipt, turning a recipe you paste or a photo of one into a recipe in the app, and ideas for a meal from what you have at home. This AI is Claude, made by <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>.</p>
+    <p>Some parts of Hey Simmer use AI: reading a photo of your fridge or cupboard, reading a receipt, turning a recipe you paste or screenshots of one into a recipe in the app, recognising a dish from a photo of the meal, ideas for a meal from what you have at home, and explaining an ingredient the app doesn't know when you type it in a recipe. This AI is Claude, made by <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>.</p>
     <ul>
       <li><strong>Only after you allow it.</strong> The first time you use AI help, the app asks you. You can switch it off at any time in Table → Settings. Without it, the rest of the app works as before.</li>
-      <li><strong>What is sent:</strong> the photo or the text you chose. For meal ideas, also the meal, what is at home, and your table's diets, allergies and foods to avoid, so the ideas fit. No names, no email and no account details are sent.</li>
+      <li><strong>What is sent:</strong> the photo or the text you chose. For meal ideas, also the meal, what is at home, and your table's diets, allergies and foods to avoid, so the ideas fit. For an ingredient, its name as you typed it and the recipe's name. No names, no email and no account details are sent.</li>
       <li><strong>Who reads it:</strong> Anthropic, as our service provider. Anthropic reads it only to give the answer back to us. It may not use it for anything else, does not use it to train its AI, and deletes it after a short time (at most 30 days, kept only to check for abuse).</li>
-      <li><strong>What we keep:</strong> nothing but a count of uses (see the table above). The photo, the text and the answer are not stored on our servers. What you then save in the app (things at home, a trip, a recipe) is kept like the rest of your table.</li>
+      <li><strong>What we keep:</strong> a count of uses (see the table above). The photo and the text are not stored on our servers. When AI reads a recipe (from text, screenshots or a photo of a meal), the finished recipe waits on our server for up to 10 minutes, so it still reaches your phone if the connection drops; it is deleted as soon as your phone picks it up, or after 10 minutes. No other answer is stored. What you then save in the app (things at home, a trip, a recipe) is kept like the rest of your table.</li>
       <li><strong>Check the answer.</strong> AI can be wrong. The app checks every idea against your table's diets and allergies, but always read labels yourself.</li>
     </ul>
 
