@@ -1,61 +1,282 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hey Simmer: What to Eat</title>
-  <meta name="description" content="Hey Simmer helps you and your household decide what to eat: swipe, plan the week and shop. For iPhone.">
-  <link rel="icon" href="img/favicon.png">
-  <link rel="apple-touch-icon" href="img/app-icon.png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hey Simmer: Decide what to eat, plan the week, shop. For iPhone</title>
+<meta name="description" content="Hey Simmer decides dinner with you in a minute, plans the week and writes the shopping list. Every meal fits everyone's diet and allergies. For iPhone.">
+<meta name="apple-itunes-app" content="app-id=6840493212">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="home.css">
+<link rel="apple-touch-icon" href="img/app-icon.png">
+<style>
+@media (max-width: 640px) { header.top nav a:not(:first-child) { display: none; } }
+html, body { overflow-x: hidden; }
+.one { min-height: calc(100vh - 64px); display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: center; padding: 10px 0 40px; }
+.one h1 { font-size: clamp(44px, 6vw, 80px); font-weight: 750; margin-top: 16px; }
+.one .lede { font-size: 20px; color: var(--ink2); margin: 18px 0 26px; max-width: 30ch; }
+.tabs { display: flex; gap: 8px; margin-top: 30px; flex-wrap: wrap; }
+.tabs button { height: 46px; padding: 0 18px 0 12px; border-radius: 23px; border: 1.5px solid var(--line2); background: var(--surface); color: var(--ink); font: 650 16px "Instrument Sans"; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.tabs button img { width: 26px; height: 26px; border-radius: 8px; background: #ffe3d3; padding: 3px; }
+.tabs button.on { background: var(--inverse); color: var(--on-inverse); border-color: var(--inverse); }
+.say { margin-top: 18px; display: flex; gap: 12px; align-items: center; min-height: 66px; }
+.say img { width: 52px; flex: none; } .say p { background: var(--rice); border-radius: 18px 18px 18px 6px; padding: 12px 16px; font-size: 16.5px; color: var(--ink2); transition: opacity .2s; }
+.stage { position: relative; display: flex; flex-direction: column; align-items: center; }
+.stage .disc { position: absolute; top: 8%; bottom: 8%; left: -14%; right: -14%; border-radius: 50%; background: var(--wash); z-index: -1; }
+.hand { font-size: 13.5px; color: var(--mute); margin-top: 14px; display: flex; align-items: center; gap: 6px; }
+.hand i { width: 8px; height: 8px; border-radius: 50%; background: var(--persimmon); animation: blink 1.4s infinite; } @keyframes blink { 50% { opacity: .2; } }
+
+/* ---------- the live app inside the phone ---------- */
+.iphone { width: 330px; }
+.app { text-align: left; position: relative; width: 100%; height: 100%; border-radius: 39px; overflow: hidden; background: var(--plate); color: var(--ink); font-size: 13px; line-height: 1.35; user-select: none; -webkit-user-select: none; }
+.app .sb { position: absolute; top: 0; left: 0; right: 0; height: 40px; display: flex; justify-content: space-between; align-items: center; padding: 4px 26px 0; font-weight: 650; font-size: 13px; z-index: 30; }
+.app .isl { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 92px; height: 27px; border-radius: 14px; background: #000; z-index: 31; }
+.app .v { position: absolute; inset: 0; padding: 50px 14px 86px; display: none; }
+.app .v.on { display: block; animation: vin .25s ease; }
+@keyframes vin { from { transform: translateY(6px); } to { transform: none; } }
+.app h4 { font: 650 22px "Bricolage Grotesque"; letter-spacing: -.02em; }
+.app .hd { display: grid; grid-template-columns: 28px 1fr 28px; align-items: center; text-align: center; font-weight: 650; font-size: 14px; }
+.app .circ { width: 28px; height: 28px; border-radius: 50%; background: var(--rice); display: grid; place-items: center; font-size: 13px; color: var(--ink2); }
+.app .dash { display: flex; gap: 3px; justify-content: center; margin-top: 6px; } .app .dash i { width: 11px; height: 3px; border-radius: 2px; background: var(--line2); } .app .dash i.on { background: var(--persimmon); }
+.app .tb { position: absolute; left: 10px; right: 10px; bottom: 14px; height: 54px; border-radius: 27px; background: var(--surface); box-shadow: 0 4px 16px #0002, 0 0 0 1px var(--line); display: flex; align-items: center; justify-content: space-around; font-size: 9.5px; font-weight: 600; color: var(--mute); z-index: 20; }
+.app .tb span { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; width: 54px; } .app .tb span.on { color: var(--ink); }
+.app .tb svg { width: 18px; height: 18px; }
+.app .tb .mid { background: var(--inverse); color: var(--on-inverse); border-radius: 20px; height: 46px; justify-content: center; } .app .tb .mid img { width: 24px; }
+/* deck */
+.deck { position: relative; height: 380px; margin-top: 12px; touch-action: pan-y; }
+.card { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; cursor: grab; will-change: transform; box-shadow: 0 10px 24px -10px #0007; background: #ddd; }
+.card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.card .ov { position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 14px 12px; background: linear-gradient(#0000, #000c); color: #fff; }
+.card .ov small { font-size: 11px; opacity: .85; } .card .ov b { display: block; font: 700 24px "Bricolage Grotesque"; line-height: 1.05; } .card .ov span { font-size: 11px; opacity: .85; }
+.card .chip { position: absolute; left: 10px; top: 10px; height: 22px; padding: 0 9px; border-radius: 11px; background: #fffffff0; color: #1d1e22; font-size: 10.5px; font-weight: 650; display: inline-flex; align-items: center; }
+.card .st { position: absolute; top: 46px; padding: 3px 10px; border: 2.5px solid; border-radius: 9px; font: 800 18px "Bricolage Grotesque"; opacity: 0; background: #fff; }
+.card .st.y { left: 14px; color: #2e7553; transform: rotate(-10deg); } .card .st.n { right: 14px; color: #b4234a; transform: rotate(10deg); }
+.btns { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 14px; }
+.btns button { width: 50px; height: 50px; border-radius: 50%; border: 0; background: var(--surface); box-shadow: 0 0 0 1.5px var(--line2); font-size: 20px; color: var(--ink); cursor: pointer; }
+.btns button.y { width: 56px; height: 56px; background: var(--persimmon); color: #fff; box-shadow: none; }
+.match { position: absolute; inset: 0; background: var(--plate); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 50px 22px 90px; gap: 8px; display: none; z-index: 10; }
+.match.on { display: flex; } .match img.s { width: 96px; } .match img.d { width: 170px; height: 120px; border-radius: 18px; object-fit: cover; }
+.match small { color: var(--ptext); font-weight: 700; } .match b { font: 700 26px "Bricolage Grotesque"; }
+.match button { height: 42px; padding: 0 18px; border-radius: 21px; border: 0; background: var(--inverse); color: var(--on-inverse); font: 650 14px "Instrument Sans"; cursor: pointer; margin-top: 6px; }
+.match .lnk { background: none; color: var(--ptext); margin: 0; height: 30px; }
+/* together */
+.players { display: flex; justify-content: space-between; margin-top: 12px; }
+.pl { display: flex; align-items: center; gap: 6px; font-weight: 650; } .pl img { width: 30px; height: 30px; border-radius: 50%; background: var(--rice); padding: 3px; }
+.pl i { font-style: normal; font-size: 11px; color: var(--mute); font-weight: 500; display: block; }
+.tcard { position: relative; height: 330px; margin-top: 12px; border-radius: 22px; overflow: hidden; transition: transform .45s, opacity .45s; }
+.tcard img.ph { width: 100%; height: 100%; object-fit: cover; }
+.tcard .ov { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 12px; background: linear-gradient(#0000, #000c); color: #fff; font: 700 22px "Bricolage Grotesque"; }
+.vote { position: absolute; top: 12px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; transform: scale(0); transition: transform .3s cubic-bezier(.2,.9,.3,1.4); box-shadow: 0 4px 10px #0004; }
+.vote img { position: absolute; width: 22px; height: 22px; left: -6px; bottom: -6px; border-radius: 50%; background: #fff; padding: 2px; }
+.vote.on { transform: scale(1); } .vote.l { left: 12px; } .vote.r { right: 12px; } .vote.yes { background: var(--persimmon); color: #fff; } .vote.no { background: #fff; color: #b4234a; }
+.tmatch { position: absolute; inset: 0; display: grid; place-items: center; background: #1d1e22d9; color: #fff; text-align: center; opacity: 0; transition: opacity .3s; font: 700 26px "Bricolage Grotesque"; } .tmatch.on { opacity: 1; } .tmatch small { display: block; font: 500 13px "Instrument Sans"; opacity: .8; margin-top: 4px; }
+.tline { text-align: center; color: var(--mute); margin-top: 12px; font-size: 12.5px; }
+/* plan */
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 12px; }
+.week span { border-radius: 12px; text-align: center; padding: 6px 0; font-size: 10px; color: var(--mute); cursor: pointer; border: 1.5px solid transparent; }
+.week span b { display: block; font-size: 15px; color: var(--ink); } .week span.on { background: var(--inverse); } .week span.on, .week span.on b { color: var(--on-inverse); }
+.week span.has:after { content: ""; display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--persimmon); margin: 2px auto 0; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.tiles div { border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 10px; } .tiles b { display: block; font-size: 15px; } .tiles small { color: var(--mute); font-size: 10.5px; }
+.meal { display: flex; gap: 10px; align-items: center; border: 1.5px solid var(--line); border-radius: 16px; padding: 8px; margin-top: 8px; transition: box-shadow .3s; }
+.meal img { width: 50px; height: 50px; border-radius: 12px; object-fit: cover; } .meal small { color: var(--mute); font-size: 10.5px; display: block; } .meal b { font-size: 14px; }
+.meal.new { box-shadow: 0 0 0 2.5px var(--persimmon); }
+.meal.empty { border-style: dashed; color: var(--mute); justify-content: center; height: 54px; font-weight: 600; }
+/* shop */
+.sw { display: grid; grid-template-columns: 1fr 1fr; background: var(--rice); border-radius: 12px; padding: 3px; margin-top: 10px; font-weight: 650; font-size: 12px; }
+.sw span { text-align: center; padding: 6px; border-radius: 9px; color: var(--mute); } .sw span.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px #0002; }
+.sum { display: flex; justify-content: space-between; align-items: baseline; margin: 12px 2px 4px; } .sum b { font: 650 16px "Bricolage Grotesque"; } .sum small { color: var(--mute); }
+.aisle { font-size: 10.5px; font-weight: 700; color: var(--mute); text-transform: uppercase; letter-spacing: .05em; margin: 10px 2px 4px; }
+.item { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line); cursor: pointer; transition: opacity .3s; }
+.item .tk { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line2); display: grid; place-items: center; color: transparent; font-size: 11px; flex: none; transition: all .2s; }
+.item .nm { flex: 1; font-weight: 600; } .item small { color: var(--mute); }
+.item.done .tk { background: var(--herb); border-color: var(--herb); color: #fff; } .item.done .nm { text-decoration: line-through; color: var(--mute); }
+.item.added .nm:after { content: " · new"; color: var(--ptext); font-size: 10.5px; }
+
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-bottom: 10px; }
+.row3 div { border-radius: 22px; background: var(--rice); padding: 18px 20px; } .row3 b { font-family: "Bricolage Grotesque"; font-size: 20px; display: block; } .row3 span { color: var(--ink2); font-size: 15.5px; }
+
+@media (max-width: 860px) {
+  .one { grid-template-columns: 1fr; gap: 0; min-height: 0; padding-top: 18px; text-align: center; }
+  .one .lede { margin: 14px auto 22px; font-size: 18px; } .one h1 { font-size: 46px; }
+  .left { display: contents; } .intro { order: 1; } .stage { order: 2; margin-top: 34px; } .ctrl { order: 3; }
+  .iphone { width: min(300px, 82vw); }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 18px; position: sticky; bottom: 12px; z-index: 5; background: color-mix(in srgb, var(--plate) 88%, transparent); backdrop-filter: blur(10px); padding: 6px; border-radius: 22px; }
+  .tabs button { flex-direction: column; height: 64px; padding: 0; gap: 3px; font-size: 13px; justify-content: center; border-radius: 16px; }
+  .say { justify-content: center; text-align: left; } .say p { font-size: 15px; }
+  .row3 { grid-template-columns: 85%; grid-auto-flow: column; grid-auto-columns: 85%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .row3 div { scroll-snap-align: start; }
+}
+</style>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="/"><img src="img/app-icon.png" alt="">Hey Simmer</a>
-      <nav aria-label="Main">
-        <a href="support">Support</a>
-        <a href="privacy">Privacy</a>
-        <a href="terms">Terms</a>
-      </nav>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="img/app-icon.png" alt="">Hey Simmer</a><nav aria-label="Main"><a href="support">Support</a><a href="privacy">Privacy</a><a href="terms">Terms</a></nav></div></header>
+<main class="wrap">
+  <section class="one">
+    <div class="left">
+      <div class="intro">
+        <span class="eyebrow">For iPhone · USA and Canada</span>
+        <h1>Dinner, decided.</h1>
+        <p class="lede">Pick what to eat in a minute, plan the week, shop from one list. Every meal fits everyone at your table.</p>
+        <a class="store" href="https://apps.apple.com/app/id6840493212"><span class="logo"></span><span><small>Download on the</small><b>App Store</b></span></a>
+      </div>
+      <div class="ctrl">
+        <div class="tabs" id="tabs"></div>
+        <div class="say"><img src="img/simmer-hello.png" alt=""><p id="line"></p></div>
+      </div>
     </div>
-  </header>
+    <div class="stage">
+      <div class="disc"></div>
+      <div class="iphone"><div class="app" id="app">
+        <div class="sb"><span>9:41</span><svg width="44" height="12" viewBox="0 0 44 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/><rect x="21" y="1" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="23" y="3" width="16" height="6" rx="1.5"/><rect x="42" y="4" width="1.6" height="4" rx=".8" opacity=".5"/></svg></div><div class="isl"></div>
 
-  <main class="wrap">
-    <section class="hero">
-      <div>
-        <span class="pill">For iPhone · USA and Canada</span>
-        <h1>Don't overthink it. Just eat it.</h1>
-        <p class="lede">Hey Simmer helps you, your partner or the whole family decide what to eat. Swipe through meals you'll actually like, plan the week, and get the shopping list.</p>
-        <p class="soon">Coming soon to the App Store.</p>
-      </div>
-      <img class="mascot" src="img/simmer-hello.svg" alt="Simmer, a smiling orange pot, waving hello">
-    </section>
+        <div class="v" data-v="decide">
+          <div class="hd"><span class="circ">✕</span><span>Dinner for you</span><span class="circ" style="background:none;color:var(--mute)">↶</span></div>
+          <div class="dash" id="dash"></div>
+          <div class="deck" id="deck"></div>
+          <div class="btns"><button aria-label="No" onclick="fling(-1)">✕</button><button aria-label="Yes" class="y" onclick="fling(1)">♥</button></div>
+          <div class="match" id="match"><img class="s" src="img/simmer-celebrating.png" alt=""><small>Tonight's dinner</small><img class="d" id="mimg" alt=""><b id="mname"></b><button onclick="toPlan()">Put it on the plan</button><button class="lnk" onclick="resetDeck()">Keep swiping</button></div>
+        </div>
 
-    <section class="features" aria-label="What Hey Simmer does">
-      <div class="card">
-        <h3>Decide in a minute</h3>
-        <p>Swipe alone, or play a 30-second match with everyone at the table. Simmer learns from every yes and no.</p>
-      </div>
-      <div class="card">
-        <h3>Safe for everyone</h3>
-        <p>Diets and allergies filter every suggestion, for each person at the table. Free, always.</p>
-      </div>
-      <div class="card">
-        <h3>Plan and shop</h3>
-        <p>Put meals on the week, see what it costs, and shop from one list in aisle order.</p>
-      </div>
-    </section>
-  </main>
+        <div class="v" data-v="together">
+          <div class="hd"><span class="circ">✕</span><span>Pick together</span><span></span></div>
+          <div class="players"><div class="pl"><img src="img/avatars/avatar-corn.svg" alt=""><div>Olena<i id="p1">swiping…</i></div></div><div class="pl" style="flex-direction:row-reverse;text-align:right"><img src="img/avatars/avatar-avocado.svg" alt=""><div>Marko<i id="p2">swiping…</i></div></div></div>
+          <div class="tcard" id="tcard"><img class="ph" id="timg" alt=""><div class="ov" id="tname"></div>
+            <div class="vote l" id="v1"><span></span><img src="img/avatars/avatar-corn.svg" alt=""></div><div class="vote r" id="v2"><span></span><img src="img/avatars/avatar-avocado.svg" alt=""></div>
+            <div class="tmatch" id="tm"><div>It's a match!<small id="tmn"></small></div></div></div>
+          <div class="tline">Each on their own phone. First shared yes wins.</div>
+        </div>
 
-  <footer class="foot">
-    <div class="wrap">
-      <span>© 2026 Hey Simmer</span>
-      <span class="spacer"></span>
-      <a href="support">Support</a>
-      <a href="privacy">Privacy policy</a>
-      <a href="terms">Terms of use</a>
+        <div class="v" data-v="plan">
+          <h4>Plan</h4>
+          <div class="week" id="week"></div>
+          <div class="tiles"><div><b>$70–85</b><small>this week, estimate</small></div><div><b>1,860</b><small>kcal a day</small></div></div>
+          <div id="meals"></div>
+        </div>
+
+        <div class="v" data-v="shop">
+          <h4>Groceries</h4>
+          <div class="sw"><span class="on">To buy</span><span>At home · 22</span></div>
+          <div class="sum"><b id="left"></b><small id="cost"></small></div>
+          <div id="list"></div>
+        </div>
+
+        <nav class="tb" id="tb"></nav>
+      </div></div>
+      <div class="hand"><i></i>It's live: swipe the card, tap the days, tick the list.</div>
     </div>
-  </footer>
+  </section>
+  <section class="row3">
+    <div><b>Free to start</b><span>Swipe, your menu, planning by hand and the list cost nothing.</span></div>
+    <div><b>Safe for everyone</b><span>Diets and allergies for each person, always free.</span></div>
+    <div><b>Better together</b><span>Two phones, one swipe: the first shared yes wins.</span></div>
+  </section>
+</main>
+<footer class="foot" style="margin-top:40px"><div class="wrap"><span>© 2026 Hey Simmer</span><span class="sp"></span><a href="support">Support</a><a href="privacy">Privacy</a><a href="terms">Terms</a></div></footer>
+<script>
+const P = "img/pictograms/", IMG = id => `img/dishes/${id}.jpg`;
+const TABS = [["decide", "Decide", "mood-surprise", "Swipe yes or no. Pick one, and watch it land on your plan and your list."],
+  ["together", "Together", "goal-together", "Two phones, same cards. The first meal you both like wins. No more \"you pick\"."],
+  ["plan", "Plan", "goal-week", "Tap a day. Meals for everyone, with what the week costs before you shop."],
+  ["shop", "Shop", "action-cart", "One list in aisle order, minus what's at home. Tap to tick it off."]];
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const TB = [["Menu", svg('<path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/>'), "decide"], ["Plan", svg('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/>'), "plan"], ["Suggest", "", "decide"], ["Groceries", svg('<path d="M7 10l5-6 5 6"/><path d="M3 10h18l-2 9a2 2 0 0 1-2 1.6H7A2 2 0 0 1 5 19z"/>'), "shop"], ["Table", svg('<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/>'), "together"]];
+const DISHES = [["pad-thai", "Thai", "Pad Thai", "30 min · 640 kcal", ["Rice noodles", "Shrimp", "Limes", "Peanuts"]], ["carne-asada-tacos", "Mexican", "Carne asada tacos", "35 min · 710 kcal", ["Flank steak", "Corn tortillas", "Cilantro", "Limes"]], ["butter-chicken", "Indian", "Butter chicken", "40 min · 690 kcal", ["Chicken thighs", "Heavy cream", "Basmati rice"]], ["margherita-pizza", "Italian", "Margherita pizza", "40 min · 820 kcal", ["Pizza dough", "Mozzarella", "Basil"]], ["beef-pho", "Vietnamese", "Beef pho", "60 min · 560 kcal", ["Rice noodles", "Beef sirloin", "Star anise"]], ["shakshuka", "Middle Eastern", "Shakshuka", "25 min · 430 kcal", ["Eggs", "Crushed tomatoes", "Feta"]]];
+const app = document.getElementById("app"), tabs = document.getElementById("tabs"), line = document.getElementById("line");
+let view = "", auto = true, autoTimer, tonight = null;
+
+/* tabs */
+tabs.innerHTML = TABS.map(([k, n, p]) => `<button data-k="${k}" onclick="go('${k}', true)"><img src="${P}${p}.svg" alt="">${n}</button>`).join("");
+document.getElementById("tb").innerHTML = TB.map(([n, s, k]) => n === "Suggest" ? `<span class="mid" data-k="${k}" onclick="go('${k}', true)"><img src="img/simmer-hello.png" alt="">Suggest</span>` : `<span data-t="${n}" onclick="go('${k}', true)">${s}${n}</span>`).join("");
+function go(k, byHand) {
+  if (byHand) { auto = false; clearTimeout(autoTimer); }
+  view = k;
+  app.querySelectorAll(".v").forEach(v => v.classList.toggle("on", v.dataset.v === k));
+  tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+  const tbOn = { decide: "Suggest", together: "Suggest", plan: "Plan", shop: "Groceries" }[k];
+  document.querySelectorAll("#tb span").forEach(s => s.classList.toggle("on", (s.dataset.t || "Suggest") === tbOn));
+  line.style.opacity = 0; setTimeout(() => { line.textContent = TABS.find(t => t[0] === k)[3]; line.style.opacity = 1; }, 150);
+  if (k === "together") playTogether(); else stopTogether();
+  if (auto) autoTimer = setTimeout(() => go(TABS[(TABS.findIndex(t => t[0] === k) + 1) % TABS.length][0]), k === "together" ? 9000 : 6000);
+}
+
+/* decide: a real deck */
+const deck = document.getElementById("deck"), match = document.getElementById("match");
+let order = [], seen = 0;
+function cardEl(d, i) {
+  const c = document.createElement("div"); c.className = "card"; c.dataset.i = DISHES.indexOf(d);
+  c.innerHTML = `<img src="${IMG(d[0])}" alt="${d[2]}"><span class="chip">One of your favourites</span><div class="ov"><small>${d[1]}</small><b>${d[2]}</b><span>${d[3]}</span></div><span class="st y">YES</span><span class="st n">NOPE</span>`;
+  return c;
+}
+function stack() { [...deck.children].reverse().forEach((c, i) => { c.style.transition = "transform .3s"; c.style.transform = `translateY(${i * 8}px) scale(${1 - i * .04})`; c.style.zIndex = 9 - i; }); bindTop(); }
+function dash() { document.getElementById("dash").innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i <= seen ? "on" : ""}"></i>`).join(""); }
+function resetDeck() { match.classList.remove("on"); deck.innerHTML = ""; order = [...DISHES].sort(() => Math.random() - .5); seen = 0; order.slice(0, 3).reverse().forEach(d => deck.appendChild(cardEl(d))); stack(); dash(); }
+const top_ = () => deck.lastElementChild;
+function fling(dir) {
+  const c = top_(); if (!c) return; auto = false; clearTimeout(autoTimer);
+  c.style.transition = "transform .35s ease-in"; c.style.transform = `translateX(${dir * 420}px) rotate(${dir * 24}deg)`; c.querySelector(dir > 0 ? ".y" : ".n").style.opacity = 1;
+  setTimeout(() => {
+    c.remove(); seen++; dash();
+    if (dir > 0) { const d = DISHES[c.dataset.i]; tonight = d; document.getElementById("mimg").src = IMG(d[0]); document.getElementById("mname").textContent = d[2]; match.classList.add("on"); addToList(d); renderPlan(); return; }
+    deck.prepend(cardEl(order[(seen + 2) % order.length])); stack();
+  }, 330);
+}
+function bindTop() {
+  const c = top_(); if (!c || c.bound) return; c.bound = true; let x0 = null, dx = 0;
+  c.onpointerdown = e => { x0 = e.clientX; dx = 0; c.setPointerCapture(e.pointerId); c.style.transition = "none"; };
+  c.onpointermove = e => { if (x0 === null) return; dx = e.clientX - x0; c.style.transform = `translateX(${dx}px) rotate(${dx / 16}deg)`; c.querySelector(".y").style.opacity = Math.max(0, dx / 90); c.querySelector(".n").style.opacity = Math.max(0, -dx / 90); };
+  c.onpointerup = () => { if (Math.abs(dx) > 80) fling(Math.sign(dx)); else { c.style.transition = "transform .2s"; c.style.transform = ""; c.querySelectorAll(".st").forEach(s => s.style.opacity = 0); } x0 = null; };
+}
+function toPlan() { day = 0; go("plan", true); }
+
+/* together: plays by itself */
+const TOG = [["fish-tacos", "Fish tacos", true, false], ["tonkotsu-ramen", "Ramen", false, true], ["chicken-tikka-masala", "Chicken tikka masala", true, true]];
+let tt = [];
+function stopTogether() { tt.forEach(clearTimeout); tt = []; }
+function playTogether() {
+  stopTogether(); const card = document.getElementById("tcard"), tm = document.getElementById("tm");
+  const at = (ms, f) => tt.push(setTimeout(f, ms));
+  let t = 0;
+  TOG.forEach(([id, n, a, b], i) => {
+    at(t, () => { tm.classList.remove("on"); card.style.transition = "none"; card.style.transform = "translateX(40px)"; card.style.opacity = 0; document.getElementById("timg").src = IMG(id); document.getElementById("tname").textContent = n; ["v1", "v2"].forEach(v => document.getElementById(v).className = "vote " + (v === "v1" ? "l" : "r")); document.getElementById("p1").textContent = document.getElementById("p2").textContent = "swiping…";
+      setTimeout(() => { card.style.transition = "transform .4s, opacity .4s"; card.style.transform = ""; card.style.opacity = 1; }, 30); });
+    at(t + 900, () => { const v = document.getElementById("v1"); v.querySelector("span").textContent = a ? "♥" : "✕"; v.className = "vote l on " + (a ? "yes" : "no"); document.getElementById("p1").textContent = a ? "likes it" : "not tonight"; });
+    at(t + 1700, () => { const v = document.getElementById("v2"); v.querySelector("span").textContent = b ? "♥" : "✕"; v.className = "vote r on " + (b ? "yes" : "no"); document.getElementById("p2").textContent = b ? "likes it" : "not tonight"; });
+    if (a && b) at(t + 2500, () => { document.getElementById("tmn").textContent = "Tonight: " + n; tm.classList.add("on"); });
+    t += a && b ? 6000 : 2600;
+  });
+  at(t, playTogether);
+}
+
+/* plan */
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], DATES = [15, 16, 17, 18, 19, 20, 21];
+const WEEK = [[["avocado-toast", "Avocado toast", "Breakfast · 8:00 am"], ["greek-salad", "Greek salad", "Lunch · 12:30 pm"], ["spaghetti-carbonara", "Spaghetti carbonara", "Dinner · 6:30 pm"]],
+  [["avocado-toast", "Avocado toast", "Breakfast · 8:00 am"], ["chicken-caesar-salad", "Chicken Caesar salad", "Lunch · 12:30 pm"], ["bibimbap", "Bibimbap", "Dinner · 6:30 pm"]],
+  [["shakshuka", "Shakshuka", "Breakfast · 9:00 am"], ["beef-shawarma", "Shawarma", "Lunch · 1:00 pm"], ["mac-and-cheese", "Mac and cheese", "Dinner · 6:30 pm"]],
+  [[null, "", "Breakfast"], ["chicken-burrito", "Chicken burrito", "Lunch · 12:30 pm"], ["general-tsos-chicken", "General Tso's chicken", "Dinner · 7:00 pm"]],
+  [["avocado-toast", "Avocado toast", "Breakfast · 8:00 am"], [null, "", "Lunch"], ["margherita-pizza", "Pizza night", "Dinner · 7:00 pm"]],
+  [["shakshuka", "Shakshuka", "Brunch · 10:30 am"], ["fish-tacos", "Fish tacos", "Lunch · 1:30 pm"], ["butter-chicken", "Butter chicken", "Dinner · 7:00 pm"]],
+  [[null, "", "Breakfast"], ["greek-salad", "Greek salad", "Lunch · 1:00 pm"], ["beef-pho", "Pho", "Dinner · 6:30 pm"]]];
+let day = 0;
+function renderPlan() {
+  document.getElementById("week").innerHTML = DAYS.map((d, i) => `<span class="${i === day ? "on" : ""} has" onclick="day=${i};auto=false;renderPlan()">${d}<b>${DATES[i]}</b></span>`).join("");
+  const meals = WEEK[day].map(m => [...m]);
+  if (day === 0 && tonight) meals[2] = [tonight[0], tonight[2], "Dinner · 6:30 pm", true];
+  document.getElementById("meals").innerHTML = meals.map(([id, n, t, isNew]) => id ? `<div class="meal ${isNew ? "new" : ""}"><img src="${IMG(id)}" alt=""><div><small>${t}${isNew ? " · just picked" : ""}</small><b>${n}</b></div></div>` : `<div class="meal empty">+ Add ${t.toLowerCase()}</div>`).join("");
+}
+
+/* shop */
+let LIST = [["Produce", [["Limes", "3"], ["Cilantro", "1 bunch"], ["Avocados", "2"], ["Romaine", "1 head"]]], ["Meat and fish", [["Chicken thighs", "1.5 lb"], ["Shrimp", "1 lb"]]], ["Pantry", [["Rice noodles", "1 pack"], ["Fish sauce", "1 bottle"], ["Basmati rice", "2 lb"]]]];
+const done = new Set(), added = new Set();
+function addToList(d) { d[4].forEach(n => { if (!LIST.some(([, it]) => it.some(([x]) => x === n))) { LIST[2][1].unshift([n, "for " + d[2]]); added.add(n); } }); renderList(); }
+function renderList() {
+  const all = LIST.flatMap(([, it]) => it), left = all.filter(([n]) => !done.has(n)).length;
+  document.getElementById("left").textContent = `${left} to buy`;
+  document.getElementById("cost").textContent = `≈ $${left * 4 + 6}–${left * 5 + 9}, estimate`;
+  document.getElementById("list").innerHTML = LIST.map(([a, it]) => `<div class="aisle">${a}</div>` + it.map(([n, q]) => `<div class="item ${done.has(n) ? "done" : ""} ${added.has(n) ? "added" : ""}" onclick="tick('${n.replace(/'/g, "\\'")}')"><span class="tk">✓</span><span class="nm">${n}</span><small>${q}</small></div>`).join("")).join("");
+}
+function tick(n) { auto = false; clearTimeout(autoTimer); done.has(n) ? done.delete(n) : done.add(n); renderList(); }
+
+resetDeck(); renderPlan(); renderList(); go("decide");
+</script>
 </body>
 </html>
